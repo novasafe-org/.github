@@ -1,0 +1,78 @@
+name: Research
+description: Spike, investigation, or design — usually no release
+title: "[RESEARCH] "
+labels:
+  - research
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      **Title:** `[RESEARCH] Short description` (e.g. `[RESEARCH] Evaluate passkey storage options`)
+
+      Investigation ticket — link under a **Story** as sub-issue. Add `type:feature` or `type:fix` only if merge includes releasable code.
+
+  - type: input
+    id: parent_story
+    attributes:
+      label: Parent story (optional)
+      placeholder: "#16"
+    validations:
+      required: false
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question
+    validations:
+      required: true
+
+  - type: textarea
+    id: approach
+    attributes:
+      label: Approach
+    validations:
+      required: true
+
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Expected deliverable
+      placeholder: "Decision doc, POC, recommendation"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+    validations:
+      required: false
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false
+
+  - type: input
+    id: estimate
+    attributes:
+      label: Time box (hours or days)
+      placeholder: "8"
+    validations:
+      required: false

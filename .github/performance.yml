@@ -1,0 +1,72 @@
+name: Performance
+description: Speed, memory, or efficiency — patch release (type:perf)
+title: "[PERF] "
+labels:
+  - type:perf
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      **Title:** `[PERF] Short description` (e.g. `[PERF] Reduce vault sync payload size`)
+
+      Merge → **patch** bump, changelog section **Improved**.
+
+  - type: input
+    id: parent_story
+    attributes:
+      label: Parent story (optional)
+      placeholder: "#24"
+    validations:
+      required: false
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Performance problem
+      description: Metrics, slow paths, resource usage
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria / target metrics
+      placeholder: "p95 < 200ms, bundle -20%"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+        - Urgent
+    validations:
+      required: false
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false

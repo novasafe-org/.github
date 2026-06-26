@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ticket workflow & versioning
+    url: https://github.com/novasafe-org/novasafe-deployment/blob/master/docs/PROJECT_SETUP.md
+    about: Project board, branch automation, releases
+  - name: Hierarchy guide (Epic → Story → Task)
+    url: https://github.com/novasafe-org/novasafe-deployment/blob/master/docs/ISSUE_HIERARCHY.md
+    about: Naming conventions and linking sub-issues

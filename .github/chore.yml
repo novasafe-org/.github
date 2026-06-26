@@ -1,0 +1,62 @@
+name: Chore
+description: Tooling, deps, refactor — no version bump (type:chore)
+title: "[CHORE] "
+labels:
+  - type:chore
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      **Title:** `[CHORE] Short description` (e.g. `[CHORE] Upgrade Express to v5`)
+
+      Merge → **no release** (`type:chore`). Add `no-release` label to force skip if needed.
+
+  - type: input
+    id: parent_story
+    attributes:
+      label: Parent story (optional)
+      placeholder: "#24"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs doing?
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why now?
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+    validations:
+      required: false
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false

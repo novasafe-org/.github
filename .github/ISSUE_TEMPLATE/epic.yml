@@ -1,0 +1,104 @@
+name: Epic
+description: Large initiative spanning multiple stories (e.g. security program, release track)
+title: "[EPIC] "
+labels:
+  - epic
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      ## Naming convention
+      **Title format:** `[EPIC] {ID}: {Short name}`
+
+      **Examples:**
+      - `[EPIC] SEC: End-to-end security audit`
+      - `[EPIC] REL: Unified versioning rollout`
+
+      Epics group **stories**. Link stories as sub-issues after creation (story issue → *Add existing issue* under this epic).
+
+  - type: input
+    id: epic_id
+    attributes:
+      label: Epic ID
+      description: Unique tracker ID (letters, numbers, hyphens)
+      placeholder: "SEC"
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What outcome does this epic deliver?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Repos, systems, and boundaries included
+    validations:
+      required: true
+
+  - type: textarea
+    id: components
+    attributes:
+      label: Components & repositories
+      description: Comma-separated repo names and key paths
+      placeholder: "novasafe-backend, novasafe-deployment — services/core/"
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: When can this epic be closed?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+        - Urgent
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module (project board)
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false
+
+  - type: input
+    id: milestone
+    attributes:
+      label: Target milestone
+      placeholder: "v0.7.0-sec-p2"
+    validations:
+      required: false
+
+  - type: input
+    id: estimate
+    attributes:
+      label: Estimate (story points)
+      placeholder: "21"
+    validations:
+      required: false

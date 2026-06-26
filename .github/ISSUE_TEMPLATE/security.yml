@@ -1,0 +1,77 @@
+name: Security
+description: Vulnerability, hardening, or security task
+title: "[SECURITY] "
+labels:
+  - security
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      **Title:** `[SECURITY] Short description` (e.g. `[SECURITY] Add rate limiting to auth endpoints`)
+
+      For fixes that ship code, also add **`type:fix`** (patch) or **`type:feature`** (minor) before merge.
+
+  - type: input
+    id: parent_story
+    attributes:
+      label: Parent story (optional)
+      placeholder: "SEC-02 or #16"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Low
+        - Medium
+        - High
+        - Critical
+    validations:
+      required: true
+
+  - type: textarea
+    id: threat
+    attributes:
+      label: Threat / risk description
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Affected systems
+    validations:
+      required: true
+
+  - type: textarea
+    id: remediation
+    attributes:
+      label: Remediation plan
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria / verification
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false

@@ -1,0 +1,54 @@
+name: Documentation
+description: Docs, runbooks, comments — no version bump (type:chore)
+title: "[DOCS] "
+labels:
+  - type:chore
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      **Title:** `[DOCS] Short description` (e.g. `[DOCS] API auth flow runbook`)
+
+      Documentation-only changes — typically **no release** unless bundled with code.
+
+  - type: input
+    id: parent_story
+    attributes:
+      label: Parent story (optional)
+      placeholder: "#24"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What to document?
+    validations:
+      required: true
+
+  - type: textarea
+    id: audience
+    attributes:
+      label: Audience
+      placeholder: "developers, ops, end users"
+    validations:
+      required: false
+
+  - type: input
+    id: location
+    attributes:
+      label: Target location
+      placeholder: "docs/versioning.md, README, in-app help"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+    validations:
+      required: false

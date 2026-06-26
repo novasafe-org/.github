@@ -1,0 +1,87 @@
+name: Feature
+description: New capability — minor release on merge (type:feature)
+title: "[FEATURE] "
+labels:
+  - type:feature
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      **Title:** `[FEATURE] Short description` (e.g. `[FEATURE] Export vault as encrypted JSON`)
+
+      Move to **In Progress** → branch + draft PR. Merge → **minor** bump from `type:feature`. No `feat:` in commits required.
+
+  - type: input
+    id: parent_story
+    attributes:
+      label: Parent story (optional)
+      placeholder: "#24 or SEC-02"
+    validations:
+      required: false
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: What should we build?
+      description: User story, problem statement
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope (in / out)
+    validations:
+      required: false
+
+  - type: textarea
+    id: components
+    attributes:
+      label: Components & repositories
+      placeholder: "novasafe-backend, novasafe-app-v2"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+        - Urgent
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false
+
+  - type: input
+    id: estimate
+    attributes:
+      label: Estimate (points or hours)
+      placeholder: "8"
+    validations:
+      required: false

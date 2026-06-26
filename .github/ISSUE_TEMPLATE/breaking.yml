@@ -1,0 +1,70 @@
+name: Breaking change
+description: API or behaviour break — major release on merge (type:breaking)
+title: "[BREAKING] "
+labels:
+  - type:breaking
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      **Title:** `[BREAKING] Short description`
+
+      Merge → **major** version bump. Document migration steps for users and clients.
+
+  - type: input
+    id: parent_story
+    attributes:
+      label: Parent story (optional)
+      placeholder: "#24"
+    validations:
+      required: false
+
+  - type: textarea
+    id: what_breaks
+    attributes:
+      label: What breaks?
+      description: Previous vs new behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: migration
+    attributes:
+      label: Migration / upgrade path
+    validations:
+      required: true
+
+  - type: textarea
+    id: affected
+    attributes:
+      label: Affected clients & APIs
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Medium
+        - High
+        - Urgent
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false

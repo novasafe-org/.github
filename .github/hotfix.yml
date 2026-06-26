@@ -1,0 +1,59 @@
+name: Hotfix
+description: Urgent production fix — patch release, highest priority
+title: "[HOTFIX] "
+labels:
+  - type:fix
+  - status:backlog
+  - hotfix
+body:
+  - type: markdown
+    value: |
+      **Title:** `[HOTFIX] Short description`
+
+      Production emergency. Move to **In Progress** immediately. Merge → **patch** bump. Notify team in Slack/chat.
+
+  - type: textarea
+    id: incident
+    attributes:
+      label: Production impact
+      description: What is broken in prod? User impact?
+    validations:
+      required: true
+
+  - type: textarea
+    id: root_cause
+    attributes:
+      label: Known or suspected cause
+    validations:
+      required: false
+
+  - type: textarea
+    id: fix_plan
+    attributes:
+      label: Fix plan
+    validations:
+      required: true
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Rollback plan
+    validations:
+      required: false
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false

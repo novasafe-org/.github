@@ -1,0 +1,94 @@
+name: Bug
+description: Something is broken — patch release on merge (type:fix)
+title: "[BUG] "
+labels:
+  - type:fix
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      **Title:** `[BUG] Short description` (e.g. `[BUG] Login fails after 2FA on mobile`)
+
+      Move to **In Progress** on the project → branch + draft PR. Merge → **patch** bump from `type:fix`.
+
+  - type: input
+    id: parent_story
+    attributes:
+      label: Parent story (optional)
+      placeholder: "#24 or SEC-02"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Actual behaviour, errors, screenshots
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: false
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "prod / staging, browser, app version, OS"
+    validations:
+      required: false
+
+  - type: textarea
+    id: components
+    attributes:
+      label: Affected components / file paths
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+        - Urgent
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false
+
+  - type: input
+    id: estimate
+    attributes:
+      label: Estimate (points or hours)
+      placeholder: "3"
+    validations:
+      required: false

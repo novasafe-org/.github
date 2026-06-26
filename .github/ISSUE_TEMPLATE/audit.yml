@@ -1,0 +1,85 @@
+name: Audit
+description: Security or compliance audit step (verify, test, review)
+title: "[AUDIT] "
+labels:
+  - audit
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      **Title:** `[AUDIT] Short description` (e.g. `[AUDIT] OWASP API scan on mobile-api`)
+
+      Verification / audit checklist item. Link under a **Story** or **Security** epic as sub-issue.
+
+  - type: input
+    id: parent_story
+    attributes:
+      label: Parent story
+      placeholder: "#16"
+    validations:
+      required: false
+
+  - type: input
+    id: audit_id
+    attributes:
+      label: Audit reference ID
+      placeholder: "C-04, SEC-01.2"
+    validations:
+      required: false
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Audit objective
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Verification steps
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Pass criteria
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+        - Urgent
+    validations:
+      required: false
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false

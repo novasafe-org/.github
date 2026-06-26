@@ -1,0 +1,151 @@
+name: Task
+description: Single actionable item under a story (fix, audit step, or sub-deliverable)
+title: "[TASK] "
+labels:
+  - subtask
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      ## Naming convention
+      **Title format:** `[TASK] {ID}: {Short name}`
+
+      **Examples:**
+      - `[TASK] SEC-02.1: Add rate limiting on auth endpoints`
+      - `[TASK] SEC-02.2: Replace Math.random() OTP with crypto RNG`
+
+      **Workflow**
+      1. Link this issue as a **sub-issue** of the parent story (story → *Add existing issue*)
+      2. Add to GitHub Project → move to **In Progress** → branch + draft PR auto-created
+      3. Merge PR → release from `type:*` labels on the ticket
+
+  - type: input
+    id: task_id
+    attributes:
+      label: Task ID
+      description: Story ID + sequence number
+      placeholder: "SEC-02.1"
+    validations:
+      required: true
+
+  - type: input
+    id: parent_story
+    attributes:
+      label: Parent story
+      description: Story issue number — link as sub-issue after save, e.g. #24
+      placeholder: "#24"
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: One clear outcome for this task
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+    validations:
+      required: true
+
+  - type: textarea
+    id: components
+    attributes:
+      label: Components & file paths
+      placeholder: "services/core/src/app.ts"
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps (implement or verify)
+      description: Numbered list
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+
+  - type: input
+    id: audit_ref
+    attributes:
+      label: Audit / ticket reference (optional)
+      placeholder: "C-04, H-09"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: work_type
+    attributes:
+      label: Work type
+      options:
+        - Feature
+        - Fix
+        - Research
+        - Security
+        - Audit
+        - Chore
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+        - Urgent
+    validations:
+      required: false
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module (project board)
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false
+
+  - type: input
+    id: repositories
+    attributes:
+      label: Repositories
+      placeholder: "novasafe-backend"
+    validations:
+      required: false
+
+  - type: input
+    id: milestone
+    attributes:
+      label: Milestone
+      placeholder: "v0.6.0-sec-p1"
+    validations:
+      required: false
+
+  - type: input
+    id: estimate
+    attributes:
+      label: Estimate (hours or points)
+      placeholder: "5"
+    validations:
+      required: false

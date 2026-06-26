@@ -1,0 +1,144 @@
+name: Story
+description: Deliverable unit of work under an epic (groups tasks)
+title: "[STORY] "
+labels:
+  - story
+  - status:backlog
+body:
+  - type: markdown
+    value: |
+      ## Naming convention
+      **Title format:** `[STORY] {ID}: {Short name}`
+
+      **Examples:**
+      - `[STORY] SEC-02: Authentication & session security`
+      - `[STORY] FEAT-12: Browser extension autofill v2`
+
+      After creating this issue:
+      1. Add it to the **NovaSafe** GitHub Project
+      2. Link it under its **Epic** (sub-issue) if applicable
+      3. Create **Tasks** and link them as sub-issues of this story
+
+  - type: input
+    id: story_id
+    attributes:
+      label: Story ID
+      description: Hierarchical ID under the epic
+      placeholder: "SEC-02"
+    validations:
+      required: true
+
+  - type: input
+    id: parent_epic
+    attributes:
+      label: Parent epic (optional)
+      description: Epic issue number or ID, e.g. #16 or SEC
+      placeholder: "#16 or SEC"
+    validations:
+      required: false
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What this story achieves
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is in / out of scope
+    validations:
+      required: true
+
+  - type: textarea
+    id: components
+    attributes:
+      label: Components & file paths
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Implementation / verification steps
+      description: Numbered checklist for the story owner
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+
+  - type: dropdown
+    id: work_type
+    attributes:
+      label: Work type
+      options:
+        - Feature
+        - Fix
+        - Research
+        - Security
+        - Audit
+        - Chore
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+        - Urgent
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module (project board)
+      options:
+        - Authentication
+        - Vault
+        - Infra
+        - CI/CD
+        - RBAC
+        - Admin Panel
+        - Settings
+        - Reports
+        - Alerts
+    validations:
+      required: false
+
+  - type: input
+    id: repositories
+    attributes:
+      label: Repositories
+      description: Comma-separated
+      placeholder: "novasafe-backend, novasafe-auth-v2"
+    validations:
+      required: false
+
+  - type: input
+    id: milestone
+    attributes:
+      label: Milestone
+      placeholder: "v0.6.0-sec-p1"
+    validations:
+      required: false
+
+  - type: input
+    id: estimate
+    attributes:
+      label: Estimate (story points)
+      placeholder: "13"
+    validations:
+      required: false
